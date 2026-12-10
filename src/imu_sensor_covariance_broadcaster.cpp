@@ -131,9 +131,11 @@ IMUSensorCovarianceBroadcaster::on_export_state_interfaces_list() {
     export_prefix = export_prefix + "/" + params_.sensor_name;
   }
 
+  // suppresing warning: "ignoring return value of ... set_value()"
+  // ROS2 controllers imu_sensor_broadcaster has the same code-structue (without the std::ignore)
   auto add_interface = [&](const std::string & name, double value) {
     auto si = std::make_shared<hardware_interface::StateInterface>(export_prefix, name);
-    si->set_value(value);
+    std::ignore = si->set_value(value);
     exported_state_interfaces.push_back(si);
   };
 
