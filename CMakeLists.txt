@@ -53,6 +53,7 @@ pluginlib_export_plugin_description_file(
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gmock REQUIRED)
+  find_package(ament_cmake_ros REQUIRED)
   find_package(controller_interface REQUIRED)
   find_package(controller_manager REQUIRED)
   find_package(hardware_interface REQUIRED)
@@ -61,7 +62,7 @@ if(BUILD_TESTING)
 
   add_definitions(-DTEST_FILES_DIRECTORY="${CMAKE_CURRENT_SOURCE_DIR}/test")
 
-  ament_add_gmock(test_imu_sensor_covariance_semantic_component
+  ament_add_ros_isolated_gmock(test_imu_sensor_covariance_semantic_component
     test/test_imu_sensor_covariance_semantic_component.cpp
   )
   target_include_directories(test_imu_sensor_covariance_semantic_component PRIVATE include)
@@ -71,7 +72,7 @@ if(BUILD_TESTING)
     ${sensor_msgs_TARGETS}
   )
 
-  ament_add_gmock(test_load_imu_sensor_covariance_broadcaster
+  ament_add_ros_isolated_gmock(test_load_imu_sensor_covariance_broadcaster
     test/test_load_imu_sensor_covariance_broadcaster.cpp
   )
   target_include_directories(test_load_imu_sensor_covariance_broadcaster PRIVATE include)
@@ -81,6 +82,8 @@ if(BUILD_TESTING)
     ros2_control_test_assets::ros2_control_test_assets
   )
 
+  # note: next test is not isolated.
+  # there is no isolated variant of 'add_rostest_with_parameters_gmock'
   add_rostest_with_parameters_gmock(test_imu_sensor_covariance_broadcaster
     test/test_imu_sensor_covariance_broadcaster.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/test/imu_sensor_covariance_broadcaster_params.yaml
@@ -94,7 +97,7 @@ if(BUILD_TESTING)
 
   find_package(tf2 REQUIRED)
   find_package(tf2_geometry_msgs REQUIRED)
-  ament_add_gmock(test_imu_transform test/test_imu_transform.cpp)
+  ament_add_ros_isolated_gmock(test_imu_transform test/test_imu_transform.cpp)
   target_link_libraries(test_imu_transform
     imu_sensor_covariance_broadcaster
     tf2::tf2
