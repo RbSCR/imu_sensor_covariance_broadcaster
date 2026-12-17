@@ -3,9 +3,10 @@ imu_sensor_covariance_broadcaster:
     type: string,
     default_value: "",
     read_only: true,
-    description: "Defines sensor name used as prefix for its interfaces.
-    Interface names are: ``<sensor_name>/orientation.x, ..., <sensor_name>/angular_velocity.x, ...,
-    <sensor_name>/linear_acceleration.x.``",
+    description: "Defines sensor name used as prefix for its state interfaces.
+    State interface names are: ``<sensor_name>/orientation.x, ..., <sensor_name>/angular_velocity.x,
+    ..., <sensor_name>/linear_acceleration.x, ..., <sensor_name>/orientation_covariance,
+    <sensor_name>/angular_velocity_covariance, <sensor_name>/linear_acceleration_covariance``",
     validation: {
       not_empty<>: null
     }
